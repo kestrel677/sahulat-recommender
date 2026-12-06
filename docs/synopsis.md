@@ -1,11 +1,38 @@
-# Project synopsis
+# Sahulat AI — Personalised Service Recommendations
 
-## Sahulat AI
+## Project title
 
-Sahulat AI is an explainable Streamlit recommender for selecting local service providers. A user supplies a service and area, optionally a customer ID and date; the system validates the request, filters providers, ranks candidates, explains each recommendation, writes an audit log, and stores the request and recommendations in SQLite.
+**Sahulat AI — Personalised Service Recommendations**
+FemHack 2026 / Saylani IT Hackathon
 
-The ranking combines seven transparent components: Bayesian-shrunk review quality (0.30), completion reliability (0.20), profile rating (0.15), verification (0.10), availability (0.10), personal history (0.10), and experience (0.05). Review and reliability estimates use a prior strength of 5 to avoid over-rewarding tiny samples.
+## Problem statement
 
-The clean data pack has 1,200 customers, 180 providers, 17 services, 8,073 bookings, 2,274 reviews, and 3,166 availability records. It has no missing or duplicate values in these tables, and the checked relationships are valid. However, only 27.8% of bookings match the provider’s listed area, and profile ratings correlate -0.07 with mean actual reviews.
+Finding a local service provider can require comparing scattered information about service coverage, reviews, reliability, availability, and verification. Users also need to understand why a provider was suggested.
 
-Evaluation uses a time split at 1 August 2026: 6,697 training bookings, 1,881 training reviews, and 703 held-out completed booking cases. The hybrid with personal history has Recall@1/3/5 of 0.095/0.299/0.484; random expectation is 0.095/0.285/0.475. A completion model has AUC 0.515. The small apparent differences, overlapping confidence intervals, and weak downstream correlations (hybrid rho 0.08, p=0.50) support the honest conclusion: the synthetic history contains no learnable choice pattern, so every method performs about the same as random. The app remains useful as a transparent filtering and decision-support interface, not as a validated predictor of customer choice.
+## Target audience
+
+People seeking local household, health, education, bill-payment, and other services in the areas represented in the supplied Sahulat data.
+
+## Proposed solution
+
+Sahulat AI is a Streamlit application where a user selects a service and area, with optional date and customer ID. It returns ranked providers, a plain-language explanation for each result, and saves each search for later viewing.
+
+## AI / recommendation approach
+
+The system first applies hard filters for service, area, and optional date availability. It then uses an explainable weighted ranking: Bayesian-shrunk review quality (0.30), completion reliability (0.20), profile rating (0.15), verification (0.10), availability (0.10), customer history (0.10), and experience (0.05). The shrinkage prior is 5, reducing the effect of very small review or booking samples.
+
+## Dataset used
+
+The supplied clean Sahulat data pack contains six CSV tables: 1,200 customers, 180 providers, 17 services, 8,073 bookings, 2,274 reviews, and 3,166 availability records.
+
+## Technology stack
+
+Python, Streamlit, Pandas, NumPy, SciPy, scikit-learn, SQLite, and pytest. The application uses Streamlit charts; Plotly is not imported by the current source code.
+
+## Success criteria
+
+Accept valid searches, reject invalid inputs clearly, return explainable ranked matches when data supports them, respect date availability and area choices, and retain request/recommendation history in SQLite.
+
+## Current limitations
+
+The supplied data is synthetic. Its held-out evaluation does not show predictive lift over random provider choice, so scores are decision-support heuristics rather than calibrated quality probabilities. Availability is a static snapshot, not live booking capacity; the app does not create bookings. Historical area coverage is also inconsistent with provider area lists.

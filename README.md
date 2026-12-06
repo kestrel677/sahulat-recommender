@@ -18,6 +18,10 @@ streamlit run app.py
 
 The evaluation command overwrites `docs/evaluation_results.csv` with its real result table. The application logs requests to `sahulat_reco.log` and persists request/recommendation records in `sahulat_reco.db`.
 
+## Technology stack
+
+The implemented application uses Python, Streamlit, Pandas, NumPy, SciPy, scikit-learn, SQLite, and pytest. The dashboard uses Streamlit's built-in charts; Plotly is listed in the project brief but is not imported by the current source code.
+
 ## Data audit findings
 
 The six source tables contain no missing values and no duplicate rows: 1,200 customers, 180 providers, 17 services, 8,073 bookings, 2,274 reviews, and 3,166 availability records. Checked foreign-key-style links and the booking/provider service match were all valid.
@@ -58,8 +62,15 @@ The Colab version is [notebooks/Sahulat_Recommender_Colab.ipynb](notebooks/Sahul
 
 - [Project synopsis](docs/synopsis.md)
 - [Architecture](docs/architecture.md)
-- [Pytest results](docs/test_results.md)
-- [Sample logs](docs/sample_logs.txt)
+- [Mermaid architecture source](docs/architecture.mmd)
+- [Testing report](docs/testing.md)
+- [Detailed pytest and evaluation results](docs/test_results.md)
+- [Sample logs](docs/sample_logs.md)
+
+## Project links
+
+- Live application: [Streamlit](https://sahulat-recommender-ai-825lyezxzjjsfcjhyqvejc.streamlit.app/)
+- Source repository: [GitHub](https://github.com/kestrel677/sahulat-recommender)
 
 ## Screenshots
 
@@ -74,9 +85,3 @@ Dashboard summary of the supplied data.
 ![Saved requests screen](docs/screenshots/03_saved_requests.png)
 
 Persisted recommendation requests and results.
-
-![Logs screen](docs/screenshots/04_logs.png)
-
-Application request and validation logs.
-
-AI tools used: Claude (Anthropic) and OpenAI Codex as coding assistants; I reviewed and can explain all code.

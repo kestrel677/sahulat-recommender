@@ -1,19 +1,34 @@
 # Architecture
 
+The Streamlit application renders the user interface and reads the CSV files for its dashboard and controls. A submitted search is handled by `safe_recommend`, which delegates validation, filtering, ranking, and explanations to the recommender, then logs and persists the completed request. Evaluation and pytest use the same package data and recommendation code.
+
 ```mermaid
 flowchart LR
-    U[User] --> UI[Streamlit app<br/>app.py]
-    UI --> SR[safe_recommend]
-    SR --> R[Validation, filtering,<br/>ranking and explanations]
-    D[(Clean CSV data<br/>customers, providers, services,<br/>bookings, reviews, availability)] --> R
-    R --> SR
-    SR --> UI
-    SR --> L[sahulat_reco.log]
-    SR --> DB[(SQLite<br/>sahulat_reco.db)]
+    Customer[Customer input: service, area, date, customer ID, result count] --> UI[Streamlit interface: app.py]
+    UI -->|submit search| Safe[safe_recommend: storage.py]
+    UI -->|dashboard and controls| CsvRead[CSV table reads]
 
-    D --> E[Time-split evaluation]
-    E --> CSV[docs/evaluation_results.csv]
-    T[pytest] --> R
+    Safe --> Validation[Input validation]
+    Validation --> Engine[Recommendation engine: recommend]
+    Engine --> Filter[Provider filtering: service, area, optional availability]
+    Filter --> Rank[Provider scoring and ranking]
+    Rank --> Explain[Recommendation explanations]
+    Explain --> Safe
+    Safe -->|results, warnings, status| UI
+
+    Sources[(Clean CSV dataset\ncustomers, providers, services, bookings, reviews, availability)] --> CsvRead
+    Sources --> Preprocess[Data preprocessing: data.py]
+    Preprocess --> Engine
+    CsvRead --> UI
+
+    Safe --> Logging[File logging: sahulat_reco.log]
+    Safe --> SQLite[(SQLite: sahulat_reco.db\nrequests and recommendations)]
+
+    Sources --> Evaluation[Time-split evaluation: evaluation.py]
+    Preprocess --> Evaluation
+    Evaluation --> Results[docs/evaluation_results.csv]
+    Tests[pytest: tests/test_recommender.py] --> Safe
+    Tests --> Engine
 ```
 
-`app.py` only renders the interface. `src/sahulat/recommender.py` implements validation, candidate selection, scoring, and explanations; `src/sahulat/storage.py` wraps it with logging and SQLite persistence. `src/sahulat/evaluation.py` rebuilds provider statistics and history from pre-cutoff data only, evaluates held-out completed bookings, and writes the CSV result table.
+`storage.py` initializes the `requests` and `recommendations` SQLite tables, writes a request record for each `safe_recommend` call, and writes one row per returned recommendation. It logs recommendation requests and validation or unexpected errors; database operations themselves are not separately logged.
