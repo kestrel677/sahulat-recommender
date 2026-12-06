@@ -1,0 +1,8 @@
+2026-12-06 12:39:04,570 | INFO | request service=Electrician area=DHA customer=None date=None k=5 -> ok (2 results)
+2026-12-06 12:39:04,753 | INFO | request service=Plumber area=Clifton customer=None date=2026-12-08 k=5 -> ok (5 results)
+2026-12-06 12:39:04,842 | WARNING | invalid input: Unknown service 'Astronaut'. Please choose one of: AC Repair, Carpenter, Coding Class, Deep Cleaning, Dental Check-up, Electrician, Electricity Bill, GP Consultation, Gas Bill, Home Tutor (Math), Internet Bill, Lab Test at Home, Mobile Top-up, Pest Control, Physiotherapy Session, Plumber, Quran Tutor
+2026-12-06 12:39:04,870 | WARNING | invalid input: Unknown area 'Mars'. Please choose one of: Clifton, DHA, FB Area, Gulistan-e-Johar, Gulshan-e-Iqbal, Korangi, Lyari, Malir, Nazimabad, North Nazimabad, PECHS, Saddar
+2026-12-06 12:39:04,887 | WARNING | invalid input: k must be a whole number between 1 and 20.
+2026-12-06 12:39:04,954 | INFO | request service=Carpenter area=Gulistan-e-Johar customer=None date=None k=5 -> empty (0 results)
+2026-12-06 12:39:05,046 | INFO | request service=Plumber area=DHA customer=C99999 date=None k=5 -> ok (5 results)
+2026-12-06 12:39:05,047 | WARNING | Customer 'C99999' not found: showing non-personalised results.
